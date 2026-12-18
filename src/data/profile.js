@@ -10,7 +10,7 @@ export const profile = {
     tail: "and move their money.",
   },
   intro:
-    "Backend engineer working in Elixir, Phoenix and Java. For the last four years I've built identity verification, biometrics, border management, billing and banking systems that run in production.",
+    "Backend engineer working in Elixir, Phoenix and Java. For the last four years I've built identity verification, biometrics, access management, billing and banking systems that run in production.",
   email: "karanujohn171@gmail.com",
   phone: "+254 702 477 708",
   phoneHref: "tel:+254702477708",
@@ -20,10 +20,10 @@ export const profile = {
 };
 
 export const proof = [
-  { value: "4+", label: "years shipping production software" },
-  { value: "6", label: "identity & government systems in production" },
+  { value: "5+", label: "years shipping production software" },
+  { value: "10", label: "identity & payments systems in production" },
   { value: "~15%", label: "more returning customers from notifications I built" },
-  { value: "40%", label: "higher client satisfaction after API integrations" },
+  { value: "70%", label: "higher client satisfaction after API integrations" },
 ];
 
 export const domains = [
@@ -32,8 +32,8 @@ export const domains = [
     body: "eKYC, liveness, 1:1 and 1:N biometric matching, verifiable credentials and passwordless sign-in.",
   },
   {
-    title: "Government & border systems",
-    body: "Traveller entry and exit, biometric registration, watchlists and audited admin tooling for public-sector clients.",
+    title: "Access & records management",
+    body: "Entry and exit records, biometric registration, and audited admin tooling with role-based access.",
   },
   {
     title: "Payments & financial ledgers",
@@ -41,22 +41,20 @@ export const domains = [
   },
 ];
 
-// Featured case studies. `flow` drives the small architecture diagram:
-// a string is one step, an array is steps that run side by side.
+// Featured case studies.
 export const caseStudies = [
   {
     id: "ekyc",
     kicker: "Identity verification · 2025–now",
-    title: "eKYC platform for telcos and public services",
+    title: "eKYC identity verification platform",
     summary:
-      "Relying parties such as mobile operators call one API to confirm a customer is who they say they are, for services like SIM registration.",
+      "Businesses call one API to confirm a customer is who they say they are before onboarding them.",
     did: [
       "Built the verification pipeline in Elixir and Phoenix, from request intake to the final callback.",
-      "Integrated 1:1 biometric verification against an ABIS with retry handling, plus face liveness checks.",
+      "Integrated 1:1 biometric verification against a biometric matching engine with retry handling, plus face liveness checks.",
       "Added verifiable credential flows: QR and deeplink presentation requests, wallet SDK interaction and callbacks.",
       "Merged biometric and credential results into a single identity answer, with admin and self-service portals to track it.",
     ],
-    flow: ["Relying party", "Verify API", ["Liveness + ABIS 1:1", "Credential wallet"], "One identity result", "Callback"],
     stack: ["Elixir", "Phoenix LiveView", "PostgreSQL", "Oban", "ABIS", "Verifiable credentials"],
   },
   {
@@ -70,22 +68,20 @@ export const caseStudies = [
       "Charges are held in suspense when a request starts, then settled to revenue on success or refunded on failure.",
       "Revenue aggregates and credit management views, filterable by relying party and service.",
     ],
-    flow: ["Request", "Hold in suspense", ["Success → revenue", "Failure → refund"], "Ledger & reports"],
     stack: ["Elixir", "Ecto", "PostgreSQL", "Double-entry accounting"],
   },
   {
-    id: "border",
-    kicker: "Border management · 2025–now",
-    title: "National border entry and exit system",
+    id: "access",
+    kicker: "Access management · 2025–now",
+    title: "Entry and exit management platform",
     summary:
-      "Records every traveller crossing a border, matches them to an identity and keeps a trustworthy history of entries and exits.",
+      "Records each entry and exit, ties it to a verified identity and keeps an auditable history.",
     did: [
-      "Built traveller identity, entry and exit logs, and length-of-stay calculation.",
-      "Captured face and fingerprints at desks and kiosks and attached them to each crossing.",
-      "Built configuration screens with per-record audit logs and role-based permissions behind Keycloak.",
+      "Built identity records, entry and exit logs, and length-of-stay calculation.",
+      "Captured face and fingerprints and attached them to each entry and exit.",
+      "Built configuration screens with per-record audit logs and role-based permissions.",
       "Encrypted personal data at rest and kept the platform current on the latest Erlang, Elixir and LiveView.",
     ],
-    flow: ["Desk / kiosk capture", "Traveller identity", "Entry & exit log", "Length of stay", "Audit trail"],
     stack: ["Elixir", "Phoenix LiveView", "PostgreSQL", "Keycloak", "NATS", "Cloak Ecto"],
   },
   {
@@ -99,15 +95,14 @@ export const caseStudies = [
       "Asynchronous queued enrollment with callbacks that carry match hits and modality.",
       "Integrating a new vendor engine for face and fingerprint templates without changing callers.",
     ],
-    flow: ["Calling service", "Matching API", "Job queue", ["Vendor engine A", "Vendor engine B"], "Callback with hits"],
     stack: ["Elixir", "Phoenix", "Oban", "REST", "Face & fingerprint templates"],
   },
 ];
 
 export const moreWork = [
   {
-    title: "Biometric registration for social protection",
-    body: "Device enrollment, fingerprint sync and face liveness for registering beneficiaries, with device roles and confirmation by phone.",
+    title: "Biometric registration app",
+    body: "Device enrollment, fingerprint sync and face liveness for registering people, with device roles and confirmation by phone.",
     tags: ["Elixir", "Biometrics", "Devices"],
   },
   {
@@ -141,7 +136,7 @@ export const engineering = [
   },
   {
     title: "Event-driven messaging",
-    body: "Ran a multi-node NATS JetStream supercluster with leaf nodes and used a config-driven library for streams and consumers.",
+    body: "Set up a multi-node NATS JetStream cluster and used a config-driven library for streams and consumers.",
   },
   {
     title: "Passwordless sign-in",
@@ -181,7 +176,7 @@ export const experience = [
     company: "Value Chain Factory",
     period: "Aug 2025 – Present",
     summary:
-      "Identity verification, biometrics, border management and billing systems in Elixir and Phoenix.",
+      "Identity verification, biometrics, access management and billing systems in Elixir and Phoenix.",
   },
   {
     title: "Software Engineer",

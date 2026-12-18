@@ -1,48 +1,8 @@
 import React from "react";
 import { caseStudies, domains, moreWork } from "../../data/profile";
 
-const Arrow = () => (
-  <span className="mono grid flex-none place-items-center text-muted" aria-hidden="true">
-    <span className="lg:hidden">↓</span>
-    <span className="hidden lg:inline">→</span>
-  </span>
-);
-
-const Node = ({ label, strong }) => (
-  <span
-    className={`rounded-lg border px-3 py-2 text-center text-[13px] font-medium leading-tight ${
-      strong ? "border-accent bg-accent text-accent-ink" : "border-line bg-bg"
-    }`}
-  >
-    {label}
-  </span>
-);
-
-// Vertical on phones and tablets, horizontal on desktop. Arrays render as parallel steps.
-const Flow = ({ steps }) => (
-  <ol
-    className="flex flex-col items-stretch gap-2 lg:flex-row lg:items-center"
-    aria-label={`Flow: ${steps.map((s) => (Array.isArray(s) ? s.join(" and ") : s)).join(", then ")}`}
-  >
-    {steps.map((step, i) => (
-      <li key={i} className="contents">
-        {i > 0 && <Arrow />}
-        {Array.isArray(step) ? (
-          <span className="grid grid-cols-2 gap-2 lg:grid-cols-1">
-            {step.map((s) => (
-              <Node key={s} label={s} strong />
-            ))}
-          </span>
-        ) : (
-          <Node label={step} strong={i === steps.length - 1} />
-        )}
-      </li>
-    ))}
-  </ol>
-);
-
 const CaseStudy = ({ study, index }) => (
-  <article className="card overflow-hidden">
+  <article className="card">
     <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12 lg:p-10">
       <div>
         <p className="eyebrow">
@@ -70,11 +30,6 @@ const CaseStudy = ({ study, index }) => (
           ))}
         </ul>
       </div>
-    </div>
-
-    <div className="border-t border-line bg-bg px-6 py-6 sm:px-8 lg:px-10">
-      <p className="eyebrow mb-4">How it flows</p>
-      <Flow steps={study.flow} />
     </div>
   </article>
 );
