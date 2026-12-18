@@ -1,64 +1,36 @@
 import React from "react";
-import { Link, AnimateScroll as scroll } from "react-scroll";
-import Resume from "../images/Resume.pdf";
+import { about, figures, education } from "../../data/profile";
 
 const About = () => {
   return (
-    <section name="About" id="about" className="min-h-[80vh]">
-      <div className=" container mx-auto lg:py-12">
-        <div className=" pt-6 lg:pt-0">
-          <p className="text-xl  md:text-2xl font-semibold text-center">
-            About Me
-          </p>
-          <div className="aboutUnderline mx-auto "></div>
+    <section id="about" className="band bg-panel">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 className="section-title">About</h2>
+          <div className="space-y-5 text-[17px] md:text-lg">
+            {about.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
+          </div>
         </div>
 
-        <div className="lg:flex justify-between mt-6 md:mt-10">
-          {/* picture */}
-          <div className="sm:mt-3 md:mt-0 lg:w-1/2 py-2">
-            <img
-              src="./pics/karanu.jpg"
-              alt=""
-              className=" mx-auto rounded-full object-contain bg-gray-100 shadow-lg drop-shadow-sm  h-[250px] w-[250px] md:h-[300px] md:w-[300px] "
-            />
-          </div>
-
-          {/* about me */}
-
-          <div className="lg:w-1/2 mt-6 md:mt-0 py-4 ">
-            <p className="mx-auto text-sm w-[90%] ">
-              I’m a Full stack Developer located in Nairobi, Kenya, passionate
-              about building robust, beautiful and clean experiences for my
-              users. I enjoy taking complex concepts and turning them into
-              simple and beautiful interface designs. I am passionate about 
-              tech and am always curious and open to learning new things
-              and grow as a software developer
-            </p>
-            <br />
-            <p className=" mx-auto w-[90%]  font-semibold">
-              <span className="font-bold">Skills: </span>
-              JavaScript, React, Express, Node, Redux,
-            </p>
-
-            <br />
-            <p className=" mx-auto w-[90%] font-semibold">
-              <span className="font-bold">Tools: </span>
-              CSS, HTML, Git,Tailwind, Bootstrap, Mongo DB, SQL, MS server
-            </p>
-
-            <div className="flex  justify-between items-center  mx-auto w-[90%] mt-10 ">
-              <a href={Resume} rel="noopener noreferrer" download="Resume">
-                <button className=" bg-transparent   py-2  px-4  hover:bg-blue-500 text-blue-700 font-semibold hover:text-white  border border-blue-500 hover:border-transparent rounded">
-                  Resume
-                </button>
-              </a>
-
-              <Link to="contact" smooth={true} offset={5} duration={500}>
-                <button className=" bg-blue-500   py-2  px-4   text-white font-semibold hover:text-white  border border-blue-500 hover:bg-blue-700 rounded">
-                  Contact Me
-                </button>
-              </Link>
+        <dl className="grid gap-px bg-line sm:grid-cols-3">
+          {figures.map((f) => (
+            <div key={f.label} className="bg-panel p-6 md:p-8">
+              <dt className="display text-[clamp(48px,6vw,80px)] text-red">{f.value}</dt>
+              <dd className="mt-2 max-w-[26ch] font-medium">{f.label}</dd>
             </div>
+          ))}
+        </dl>
+
+        <div className="mt-12 grid gap-2 border-t-2 border-line pt-6 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-4">
+          <p className="font-semibold">Education</p>
+          <div>
+            <p className="display text-2xl">{education.degree}</p>
+            <p className="mt-1 font-medium">
+              {education.school} · {education.place} · {education.period}
+            </p>
+            <p className="mt-3 max-w-[70ch] text-muted">{education.coursework}</p>
           </div>
         </div>
       </div>

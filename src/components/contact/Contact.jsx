@@ -1,115 +1,106 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { toast } from "react-toastify";
+import { BsGithub, BsLinkedin } from "react-icons/bs";
+import { profile } from "../../data/profile";
 
 const Contact = () => {
   const form = useRef();
+  const [sending, setSending] = useState(false);
 
   const sendEmail = (e) => {
     e.preventDefault();
+    setSending(true);
 
-    emailjs.sendForm(
+    emailjs
+      .sendForm(
         process.env.REACT_APP_SERVICE_ID,
         process.env.REACT_APP_TEMPLATE_ID,
         form.current,
         process.env.REACT_APP_PUBLIC_KEY
       )
       .then(
-        (result) => {
-          console.log(result.text);
-          console.log("message sent");
+        () => {
           e.target.reset();
-          toast.success("Email sent successfully")
+          toast.success("Message sent. I'll get back to you soon.");
         },
         (error) => {
-          console.log(error.text);
-          toast.error("Email not sent")
+          console.error(error.text);
+          toast.error("Message not sent. Please email me directly.");
         }
-      );
+      )
+      .finally(() => setSending(false));
   };
 
+  const direct = [
+    { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
+    { label: "Phone", value: profile.phone, href: profile.phoneHref },
+    { label: "Based in", value: profile.location },
+  ];
+
   return (
-    <section id="contact" className="bg-zinc-50 py-3 pb-10">
-      <div>
-        <p className="text-xl pt-10 lg:pt-5 md:text-2xl font-semibold text-center">
-          Contact Me
-        </p>
-      </div>
-      <div className="aboutUnderline mx-auto my-1"></div>
-      <div className="container mx-auto  pb-32 md:py-6 md:flex space-y-10 items-center">
-        <div className="md:w-1/2 ">
-          <img
-            src="pics/development-g37fb25579_1280.png"
-            className=" mx-auto w-[90%] lg:w-[400px] object-cover"
-            alt=""
-          />
+    <section id="contact" className="band bg-panel">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 className="section-title">Contact</h2>
+          <p className="self-end text-[17px] text-muted md:text-lg">
+            Hiring for backend, fintech or identity work? Send a message and I'll reply by email.
+          </p>
         </div>
-        <div className="px-3 w-full  md:px-0 md:w-[45%] mx-auto  ">
-          <div className="w-full ">
-            <form
-              ref={form}
-              onSubmit={sendEmail}
-              className="bg-white shadow-lg border border-gray-200  rounded px-4 pt-4 pb-6 mb-4"
-            >
-              <div className="mb-1">
-                <label
-                  className="block text-sm text-gray-700 mb-1 "
-                  htmlFor="userName"
-                >
-                  Name
-                </label>
-                <input
-                  className="form-input"
-                  name="user_name"
-                  id="userName"
-                  type="text"
-                  placeholder="Your name"
-                  required
-                />
-              </div>
-              <div className="mb-1">
-                <label
-                  className="block text-sm text-gray-700   mb-1"
-                  htmlFor="userEmail"
-                >
-                  Email:
-                </label>
-                <input
-                  className="form-input"
-                  name="user_email"
-                  id="userEmail"
-                  type="email"
-                  placeholder="email@gmail.com"
-                  required
-                />
-              </div>
-              <div className="mb-1">
-                <label
-                  htmlFor="message"
-                  className="block mb-1 text-sm dark:text-white"
-                >
-                  Your message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows="4"
-                  className="textBox"
-                  placeholder="Write your message here..."
-                  required
-                ></textarea>
-              </div>
-              <div className="flex items-center mt-2 w-full justify-center">
-                <button
-                  className="bg-blue-500 text-sm w-full hover:bg-blue-700 text-white font-semibold py-3 px-1 rounded-lg focus:outline-none focus:shadow-outline"
-                  type="submit"
-                  value="Send"
-                >
-                  Send Message
-                </button>
-              </div>
-            </form>
+
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+          <div>
+            <dl className="space-y-6">
+              {direct.map((d) => (
+                <div key={d.label}>
+                  <dt className="text-sm font-semibold text-muted">{d.label}</dt>
+                  <dd className="mt-1 break-words text-xl font-semibold">
+                    {d.href ? (
+                      <a href={d.href} className="link">
+                        {d.value}
+                      </a>
+                    ) : (
+                      d.value
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn-line">
+                <BsGithub size={18} /> GitHub
+              </a>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="btn-line">
+                <BsLinkedin size={18} /> LinkedIn
+              </a>
+            </div>
           </div>
+
+          <form ref={form} onSubmit={sendEmail} className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label className="mb-2 block font-semibold" htmlFor="userName">
+                Name
+              </label>
+              <input className="field" name="user_name" id="userName" type="text" autoComplete="name" required />
+            </div>
+            <div>
+              <label className="mb-2 block font-semibold" htmlFor="userEmail">
+                Email
+              </label>
+              <input className="field" name="user_email" id="userEmail" type="email" autoComplete="email" required />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="mb-2 block font-semibold" htmlFor="message">
+                Message
+              </label>
+              <textarea id="message" name="message" rows="6" className="field resize-y" required />
+            </div>
+            <div className="sm:col-span-2">
+              <button type="submit" className="btn-solid disabled:opacity-60" disabled={sending}>
+                {sending ? "Sending…" : "Send message"}
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </section>

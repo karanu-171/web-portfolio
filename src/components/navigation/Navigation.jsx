@@ -1,116 +1,74 @@
 import React, { useState } from "react";
-import { Link, AnimateScroll as scroll } from "react-scroll";
-import { HiMenu, HiOutlineCode } from "react-icons/hi";
-import { TbLetterX } from "react-icons/tb";
-import useMediaQuery from "../hooks/UseMediaQuery";
+import { HiMenu, HiX } from "react-icons/hi";
+import Resume from "../images/Resume.pdf";
+import { profile, sections } from "../../data/profile";
 
 const Navigation = ({ isTopOfPage }) => {
-  const [isMenuToggled, setIsMenuToggled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
-  
-
-  let links = [
-    { name: "Home", link: "landing" },
-    { name: "About", link: "About" },
-    { name: "Services", link: "services" },
-    { name: "Projects", link: "projects" },
-    { name: "Contact", link: "contacts" },
-  ];
-
-  const navbarBg = isTopOfPage ? "" : "bg-gray-50  shadow-md  w-full";
-
-  const aboveMediumQuery = useMediaQuery("(min-width: 1060px)");
   return (
-    <div className={`${navbarBg}  fixed top-0 z-30 w-full py-2`}>
-      {aboveMediumQuery ? (
-        <div className=" mx-auto flex items-center justify-between py-4 md:px-10 px-7">
-          <div className=" cursor-pointer flex items-center ">
-            <span>
-              <HiOutlineCode color="blue" size={28} className="mr-1" />
-            </span>
-            <p className="text-xl text-gray-700 font-semibold mr-2 ">
-              KARANU
-              <span className="text-blue-600">.</span>
-            </p>
-          </div>
-          <div>
-            <ul className=" md:flex md:items-end hover:cursor-pointer">
-              {links.map((each) => (
-                <li key={each.name} className="md:mx-2 lg:mx-5 font-semibold ">
-                  <Link
-                    to={each.link}
-                    className="hidden md:block text-gray-700 font-semibold hover:text-blue-600 duration-500"
-                    smooth={true}
-                    offset={-80}
-                    duration={500}
-                  >
-                    {each.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 bg-bg px-4 sm:px-8 transition-[border-color] border-b ${
+        isTopOfPage && !open ? "border-transparent" : "border-line"
+      }`}
+    >
+      <nav className="wrap flex h-[68px] items-center justify-between gap-4">
+        <a href="#top" className="flex items-center gap-3 font-bold" onClick={close}>
+          <span className="grid h-9 w-9 place-items-center bg-red text-sm font-extrabold text-white">
+            JK
+          </span>
+          <span className="display text-lg">{profile.name}</span>
+        </a>
 
-          
-        </div>
-      ) : (
-        <div className="flex justify-between cursor-pointer px-4 py-3 items-center">
-          <div className=" cursor-pointer flex items-center ">
-            <span>
-              <HiOutlineCode color="blue" size={30} className="mr-1" />
-            </span>
-            <p className="text-xl text-gray-700 font-semibold mr-2 ">
-              KARANU
-              <span className="text-blue-600">.</span>
-            </p>
-          </div>
-          <div>
-            <button
-              className="rounded-full bg-primary-300 p-2"
-              onClick={() => setIsMenuToggled(!isMenuToggled)}
-            >
-              <HiMenu size={30} />
-            </button>
-          </div>
-        </div>
+        <ul className="hidden items-center gap-7 md:flex">
+          {sections.map((s) => (
+            <li key={s.id}>
+              <a href={`#${s.id}`} className="font-medium hover:text-red">
+                {s.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href={Resume} download="John_Karanu_Resume.pdf" className="btn-solid">
+              Download CV
+            </a>
+          </li>
+        </ul>
+
+        <button
+          id="menu-toggle"
+          type="button"
+          className="grid h-11 w-11 place-items-center md:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <HiX size={26} /> : <HiMenu size={26} />}
+        </button>
+      </nav>
+
+      {open && (
+        <ul className="wrap border-t border-line bg-bg pb-6 md:hidden">
+          {sections.map((s) => (
+            <li key={s.id} className="border-b border-panel">
+              <a
+                href={`#${s.id}`}
+                onClick={close}
+                className="display block py-4 text-2xl hover:text-red"
+              >
+                {s.label}
+              </a>
+            </li>
+          ))}
+          <li className="pt-5">
+            <a href={Resume} download="John_Karanu_Resume.pdf" className="btn-solid">
+              Download CV
+            </a>
+          </li>
+        </ul>
       )}
-
-      {/* drop down */}
-
-      {!aboveMediumQuery && isMenuToggled && (
-        <div className="fixed right-0 bottom-0 z-40 h-full  w-[300px] bg-white drop-shadow-lg">
-          {/* close icon */}
-          <div className="flex justify-end p-12">
-            <button
-              className="rounded-full "
-              onClick={() => setIsMenuToggled(!isMenuToggled)}
-            >
-              <TbLetterX className="font-bold" size={30} />
-            </button>
-          </div>
-
-          {/* menu items */}
-
-          <div className="ml-[33%] flex flex-col gap-6 text-xl">
-            {links.map((each) => (
-              <p key={each.name} className="my-2  w-full ">
-                <Link
-                  to={each.link}
-                  smooth={true}
-                  offset={-90}
-                  duration={500}
-                  className="font-semibold    text-gray-600 hover:text-blue-600 duration-500"
-                  onClick={() => setIsMenuToggled(!isMenuToggled)}
-                >
-                  {each.name}
-                </Link>
-              </p>
-            ))}
-    
-          </div>
-        </div>
-      )}
-    </div>
+    </header>
   );
 };
 

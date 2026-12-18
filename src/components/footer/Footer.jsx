@@ -1,94 +1,49 @@
 import React from "react";
-import { BsFillTelephoneFill, BsLinkedin, BsGithub } from "react-icons/bs";
-import { MdEmail } from "react-icons/md";
-import { Link } from "react-router-dom";
+import { profile, sections } from "../../data/profile";
 
 const Footer = () => {
   return (
-    <section className="bg-gray-600 px-3">
-      <hr />
-      <div className="flex flex-col lg:flex-row justify-between items-center space-y-10 lg:space-y-0 container mx-auto py-8">
-        {/* pages */}
-
-        <div className="text-white font-semibold hover:cursor-pointer text-center ">
-          <ul>
-            <li className="mb-3">
-              <Link to="/"> Home</Link>
+    <footer className="bg-ink px-4 py-12 text-bg sm:px-8">
+      <div className="wrap grid gap-8 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+        <div>
+          <p className="display text-3xl">{profile.name}</p>
+          <p className="mt-2 opacity-80">
+            {profile.role} · {profile.location}
+          </p>
+        </div>
+        <div className="flex flex-col justify-between gap-6 sm:flex-row">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
+            {sections.map((s) => (
+              <li key={s.id}>
+                <a href={`#${s.id}`} className="hover:text-red">
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
+            <li>
+              <a href={profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-red">
+                GitHub
+              </a>
             </li>
-            <li className="mb-3">
-              <Link to="/">About</Link>
+            <li>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-red">
+                LinkedIn
+              </a>
             </li>
-            <li className="mb-3">
-              <Link to="/">Services</Link>
-            </li>
-            <li className="mb-3">
-              <Link to="/"> Projects</Link>
+            <li>
+              <a href={`mailto:${profile.email}`} className="hover:text-red">
+                Email
+              </a>
             </li>
           </ul>
         </div>
-
-        {/* contacts */}
-
-        <div className="text-white font-semibold  ">
-          <div className="mb-3 flex items-center justify-center space-x-2">
-            <p>Phone</p>
-            <BsFillTelephoneFill size={20} />
-            <span className="mx-2 text-orange-200 ">: +254702477708</span>
-          </div>
-          <div className="mb-3 flex items-center justify-center space-x-2">
-            <p>Email</p>
-            <MdEmail size={20} />
-            <span className="mx-2 text-orange-200">
-              : karanujohn171@gmail.com
-            </span>
-          </div>
-          <div className="mb-3 flex items-center space-x-2 justify-center hover:cursor-pointer">
-            <a
-              href="https://www.linkedin.com/in/john-karanu-a06214204"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <p> Linkedln</p>
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/john-karanu-a06214204"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <BsLinkedin size={20} />
-            </a>
-          </div>
-          <div className="mb-3 flex items-center justify-center space-x-2 hover:cursor-pointer">
-            <a
-              href="https://github.com/karanu-171"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <p>Github</p>
-            </a>
-            <a
-              href="https://github.com/karanu-171"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <BsGithub size={20} />
-            </a>
-          </div>
-        </div>
-
-        {/* made by */}
-
-        <div className="text-white font-semibold  text-center ">
-          <p className="mb-3">Privacy Policy and Terms of Use</p>
-          <p className="mb-3">
-            Made and Designed by
-            <span className="text-orange-200"> @John Karanu</span> 2023{" "}
-          </p>
-        </div>
+        <p className="border-t border-bg pt-6 text-sm opacity-70 md:col-span-2">
+          © {new Date().getFullYear()} {profile.name}
+        </p>
       </div>
-      <hr />
-    </section>
+    </footer>
   );
 };
 

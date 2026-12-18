@@ -1,31 +1,48 @@
 import React from "react";
-import Kusa from "./Kusa";
-import Message from "./message";
-import Budget from "./Budget";
+import { project } from "../../data/profile";
+
+const banks = ["Equity Bank", "Co-operative Bank"];
 
 const Projects = () => {
   return (
-    <section id="projects" className="min-h-[30vh] py-10">
-      <div className="w-5/6 mx-auto">
-        <div>
-          <p className="text-xl pt-10 lg:pt-5 md:text-2xl font-semibold text-center">
-            Projects
+    <section id="project" className="band bg-ink text-bg">
+      <div className="wrap">
+        <div className="section-head border-bg">
+          <h2 className="section-title">Major project</h2>
+          <p className="self-end text-[17px] opacity-80 md:text-lg">
+            Built at university and carried into production-style integrations with Kenyan banks.
           </p>
         </div>
 
-        <div className="aboutUnderline mx-auto my-1"></div>
-        <div className="mt-8  text-sm font-semibold">
-          <p>Here are some of the projects I have worked on with different technologies gaining vast experience:</p>
-        </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10 mb-10 py-6">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div>
-            <Kusa />
+            <h3 className="display text-[clamp(36px,5vw,60px)]">{project.name}</h3>
+            <p className="mt-5 text-[17px] md:text-lg">{project.summary}</p>
+            <p className="mt-4 opacity-80">{project.detail}</p>
           </div>
-          <div>
-            <Message />
-          </div>
-          <div>
-            <Budget/>
+
+          <div aria-label="System overview" className="grid gap-3">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {project.modules.slice(0, 4).map((m) => (
+                <div key={m} className="border-2 border-bg p-4 font-semibold">
+                  {m}
+                </div>
+              ))}
+            </div>
+            <div className="bg-red p-5 text-white">
+              <p className="text-sm font-semibold opacity-90">Core ledger</p>
+              <p className="display text-[28px]">Core banking system</p>
+            </div>
+            <p className="text-center text-sm font-semibold opacity-80" aria-hidden="true">
+              ↓ {project.modules[4].toLowerCase()} ↓
+            </p>
+            <div className="grid grid-cols-2 gap-3">
+              {banks.map((b) => (
+                <div key={b} className="bg-bg p-4 font-bold text-ink">
+                  {b}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
