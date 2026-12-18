@@ -4,18 +4,34 @@
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0c0b" media="(prefers-color-scheme: dark)" />
     <meta
       name="description"
-      content="John Karanu — software engineer in Nairobi building identity verification, biometrics, billing and core banking systems with Elixir, Phoenix and Java."
+      content="John Karanu — software engineer in Nairobi building identity verification, biometrics, border management and payments systems with Elixir, Phoenix and Java."
     />
+    <meta property="og:title" content="John Karanu · Software engineer" />
+    <meta
+      property="og:description"
+      content="I build the systems that verify who people are and move their money. Elixir, Phoenix, Java."
+    />
+    <meta property="og:image" content="%PUBLIC_URL%/pics/karanu-web.jpg" />
+    <script>
+      // Set the theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
     <title>John Karanu · Software engineer</title>

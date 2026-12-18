@@ -2,48 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Light is the default; dark comes from the system or the toggle (data-theme on <html>). */
 :root {
   color-scheme: light;
-  --bg: #ffffff;
-  --ink: #0b0b0b;
-  --muted: #5c5c5c;
-  --line: #0b0b0b;
-  --panel: #f3f3f3;
-  --red: #e4002b;
-  --glow: rgba(228, 0, 43, 0.07);
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --ink: #15150f;
+  --muted: #5f5e56;
+  --line: rgba(21, 21, 15, 0.12);
+  --accent: #0b7a57;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(11, 122, 87, 0.1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #0e0e0e;
-    --ink: #f4f4f4;
-    --muted: #a3a3a3;
-    --line: #f4f4f4;
-    --panel: #1a1a1a;
-    --red: #ff3355;
-    --glow: rgba(255, 51, 85, 0.09);
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0c0b;
+  --surface: #141614;
+  --ink: #ecebe5;
+  --muted: #9d9c94;
+  --line: rgba(236, 235, 229, 0.12);
+  --accent: #3fd99a;
+  --accent-ink: #07120d;
+  --accent-soft: rgba(63, 217, 154, 0.12);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
-}
-
-@media (min-width: 1024px) {
-  html {
-    scroll-padding-top: 96px;
-  }
+  scroll-padding-top: 80px;
 }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 16px/1.6 Archivo, "Helvetica Neue", Arial, sans-serif;
+  font: 16px/1.6 Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 img {
@@ -51,66 +47,105 @@ img {
 }
 
 ::selection {
-  background: var(--red);
-  color: #fff;
-}
-
-/* Soft red glow that follows the mouse; desktop pointers only. */
-.spotlight {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  display: none;
-  background: radial-gradient(600px at var(--x, 50%) var(--y, 30%), var(--glow), transparent 80%);
-}
-
-@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .spotlight {
-    display: block;
-  }
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  * {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
     transition: none !important;
   }
 }
 
+/* Rows of the hero verification card appear one after another. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  opacity: 0;
+  animation: rise 0.5s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--accent-soft);
+  }
+  50% {
+    box-shadow: 0 0 0 6px var(--accent-soft);
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
 @layer components {
-  .display {
-    font-stretch: 112%;
-    font-variation-settings: "wdth" 112;
-    @apply font-extrabold leading-[1.05] tracking-tight;
+  .wrap {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12;
+  }
+  .serif {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .mono {
+    font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   }
   .section {
-    @apply mb-20 md:mb-28 lg:mb-36;
+    @apply border-t border-line py-20 md:py-28;
   }
-  .section-title {
-    @apply display mb-8 border-t-[5px] border-line pt-3 text-[28px] md:text-[36px];
+  .eyebrow {
+    @apply mono text-[12px] font-medium uppercase tracking-[0.14em] text-muted;
   }
-  .tag {
-    @apply inline-block border border-line px-2.5 py-1 text-[13px] font-semibold leading-tight;
+  .h2 {
+    @apply mt-3 text-[clamp(32px,4.6vw,56px)] font-semibold leading-[1.05] tracking-[-0.03em];
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-surface;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line px-3 py-1 text-[13px] font-medium leading-tight text-ink;
+  }
+  .focus-ring {
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
   }
   .btn {
-    @apply inline-flex min-h-[44px] items-center gap-2 px-5 font-semibold border-2 border-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red;
+    @apply focus-ring inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold transition-all duration-200;
   }
-  .btn-solid {
-    @apply btn bg-ink text-bg hover:bg-red hover:border-red hover:text-white;
+  .btn-primary {
+    @apply btn bg-ink text-bg hover:bg-accent hover:text-accent-ink;
   }
-  .btn-line {
-    @apply btn text-ink hover:bg-ink hover:text-bg;
+  .btn-ghost {
+    @apply btn border border-line text-ink hover:border-ink;
   }
   .link {
-    @apply underline decoration-2 underline-offset-4 decoration-red hover:text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-red;
+    @apply focus-ring underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent;
   }
-  .icon-link {
-    @apply grid h-11 w-11 place-items-center text-muted transition-colors hover:text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-red;
+  .icon-btn {
+    @apply focus-ring grid h-11 w-11 place-items-center rounded-full text-muted transition-colors hover:bg-accent-soft hover:text-ink;
   }
   .field {
-    @apply w-full min-h-[48px] bg-bg text-ink text-base border-2 border-ink px-3 py-2 placeholder:text-muted focus:outline-none focus:border-red;
+    @apply focus-ring min-h-[48px] w-full rounded-xl border border-line bg-bg px-4 py-3 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-none;
   }
 }

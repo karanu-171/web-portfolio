@@ -1,18 +1,21 @@
 import React from "react";
 import { profile } from "../../data/profile";
-import { Socials } from "../sidebar/Sidebar";
+import { Socials } from "../hero/Hero";
 
-const Footer = () => {
-  return (
-    <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 pb-16 text-sm text-muted">
+const Footer = () => (
+  <footer className="border-t border-line">
+    <div className="wrap flex flex-wrap items-center justify-between gap-4 py-8 text-[14px] text-muted">
       <p>
-        © {new Date().getFullYear()} {profile.name} · Built with React and Tailwind
+        © {new Date().getFullYear()} {profile.name} · {profile.location}
       </p>
-      <div className="lg:hidden">
+      <div className="flex items-center gap-4">
         <Socials />
+        <a href="#top" className="link font-medium text-ink">
+          Back to top ↑
+        </a>
       </div>
-    </footer>
-  );
-};
+    </div>
+  </footer>
+);
 
 export default Footer;

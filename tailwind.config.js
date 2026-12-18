@@ -3,18 +3,23 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Archivo", "Helvetica Neue", "Arial", "sans-serif"],
+        sans: ["Geist", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       colors: {
         bg: "var(--bg)",
+        surface: "var(--surface)",
         ink: "var(--ink)",
         muted: "var(--muted)",
         line: "var(--line)",
-        panel: "var(--panel)",
-        red: "var(--red)",
+        accent: "var(--accent)",
+        "accent-ink": "var(--accent-ink)",
+        "accent-soft": "var(--accent-soft)",
+      },
+      borderColor: {
+        DEFAULT: "var(--line)",
       },
       maxWidth: {
-        page: "1240px",
+        page: "1200px",
       },
     },
   },
