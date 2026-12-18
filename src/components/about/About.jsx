@@ -3,37 +3,30 @@ import { about, figures, education } from "../../data/profile";
 
 const About = () => {
   return (
-    <section id="about" className="band bg-panel">
-      <div className="wrap">
-        <div className="section-head">
-          <h2 className="section-title">About</h2>
-          <div className="space-y-5 text-[17px] md:text-lg">
-            {about.map((p) => (
-              <p key={p.slice(0, 24)}>{p}</p>
-            ))}
-          </div>
-        </div>
-
-        <dl className="grid gap-px bg-line sm:grid-cols-3">
-          {figures.map((f) => (
-            <div key={f.label} className="bg-panel p-6 md:p-8">
-              <dt className="display text-[clamp(48px,6vw,80px)] text-red">{f.value}</dt>
-              <dd className="mt-2 max-w-[26ch] font-medium">{f.label}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="mt-12 grid gap-2 border-t-2 border-line pt-6 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-4">
-          <p className="font-semibold">Education</p>
-          <div>
-            <p className="display text-2xl">{education.degree}</p>
-            <p className="mt-1 font-medium">
-              {education.school} · {education.place} · {education.period}
-            </p>
-            <p className="mt-3 max-w-[70ch] text-muted">{education.coursework}</p>
-          </div>
-        </div>
+    <section id="about" className="section">
+      <h2 className="section-title">About</h2>
+      <div className="space-y-5 text-[17px] md:text-lg">
+        {about.map((p) => (
+          <p key={p.slice(0, 24)}>{p}</p>
+        ))}
       </div>
+
+      <dl className="mt-10 grid grid-cols-1 min-[480px]:grid-cols-3">
+        {figures.map((f) => (
+          <div
+            key={f.label}
+            className="border-line py-5 max-[479px]:border-t max-[479px]:first:border-t-0 min-[480px]:border-l min-[480px]:px-4 min-[480px]:first:border-l-0 min-[480px]:first:pl-0"
+          >
+            <dt className="display text-[clamp(36px,3.6vw,52px)] text-red">{f.value}</dt>
+            <dd className="mt-1 text-[15px] font-medium leading-snug">{f.label}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <p className="mt-10 border-t border-line pt-5 text-[15px]">
+        <span className="font-bold">{education.degree}</span>, {education.school} ·{" "}
+        <span className="text-muted">{education.period}</span>
+      </p>
     </section>
   );
 };

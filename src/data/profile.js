@@ -22,8 +22,14 @@ export const about = [
 
 export const figures = [
   { value: "4+", label: "years building production software" },
-  { value: "~15%", label: "more returning customers from SMS and email notifications" },
-  { value: "40%", label: "higher client satisfaction after third-party API integrations" },
+  {
+    value: "~15%",
+    label: "more returning customers from SMS and email notifications",
+  },
+  {
+    value: "40%",
+    label: "higher client satisfaction after third-party API integrations",
+  },
 ];
 
 export const experience = [
@@ -32,6 +38,14 @@ export const experience = [
     title: "Software Engineer",
     company: "Value Chain Factory",
     period: "Aug 2025 – Present",
+    tags: [
+      "Elixir",
+      "Phoenix",
+      "PostgreSQL",
+      "ABIS biometrics",
+      "Verifiable credentials",
+      "Billing",
+    ],
     points: [
       "Building an eKYC (electronic Know Your Customer) identity verification platform in Elixir and Phoenix that lets relying parties such as telcos verify customers for services like SIM registration.",
       "Integrated 1:1 biometric verification with an ABIS (Automated Biometric Identification System), with retry handling, and combined the biometric results with verifiable credential checks into a single identity response.",
@@ -44,6 +58,14 @@ export const experience = [
     title: "Software Engineer",
     company: "E&M Technology House Ltd",
     period: "Apr 2023 – Jul 2025",
+    tags: [
+      "Java",
+      "Spring Boot",
+      "Microservices",
+      "Payments",
+      "SMS & email",
+      "SQL",
+    ],
     points: [
       "On the Credit Tracker team, designed and built service APIs that let users view and track their credit score, a key factor in deciding an individual's creditworthiness.",
       "Introduced SMS and email notifications to the existing customer base, increasing returning customers by almost 15%. This trusted base is used for cross-selling other products.",
@@ -56,6 +78,7 @@ export const experience = [
     title: "Software Engineer",
     company: "HI-NEX IT Solutions",
     period: "Sep 2022 – Feb 2023",
+    tags: ["JavaScript", "Third-party APIs", "Unit testing", "CI/CD"],
     points: [
       "Integrated third-party services and APIs to extend application functionality, leading to a 40% increase in client satisfaction.",
       "Worked closely with cross-functional teams to understand requirements and deliver customer-tailored software.",
@@ -67,6 +90,7 @@ export const experience = [
     title: "Software Developer",
     company: "The Jitu",
     period: "Sep 2021 – Dec 2021",
+    tags: ["HTML & CSS", "Accessibility", "QA"],
     points: [
       "Authored best practices and a consistent input format for designers and content providers to keep the site coherent.",
       "Tested and debugged site updates so functional flaws never reached public visitors.",
@@ -81,22 +105,53 @@ export const project = {
     "A core banking system that runs the daily operations of financial institutions: transactions, customer accounts, loans, deposits and other financial services.",
   detail:
     "Integrated with banks including Equity Bank and Co-operative Bank to improve service delivery.",
-  modules: ["Transactions", "Customer accounts", "Loans", "Deposits", "Bank integrations"],
+  modules: [
+    "Transactions",
+    "Customer accounts",
+    "Loans",
+    "Deposits",
+    "Bank integrations",
+  ],
 };
 
 export const skills = [
   { group: "Languages", items: ["Elixir", "Java", "JavaScript", "SQL", "CSS"] },
   {
     group: "Frameworks",
-    items: ["Phoenix", "Spring Boot", "React", "Angular", "Node.js", "Tailwind", "Bootstrap"],
+    items: [
+      "Phoenix",
+      "Spring Boot",
+      "React",
+      "Angular",
+      "Node.js",
+      "Tailwind",
+      "Bootstrap",
+    ],
   },
   {
     group: "Databases",
-    items: ["PostgreSQL", "TimescaleDB", "MSSQL", "MySQL", "MariaDB", "MongoDB"],
+    items: [
+      "PostgreSQL",
+      "TimescaleDB",
+      "MSSQL",
+      "MySQL",
+      "MariaDB",
+      "MongoDB",
+    ],
   },
   {
     group: "Tools",
-    items: ["Git", "Docker", "AWS", "Redis", "Nginx", "Maven", "Gradle", "Jira", "Figma"],
+    items: [
+      "Git",
+      "Docker",
+      "AWS",
+      "Redis",
+      "Nginx",
+      "Maven",
+      "Gradle",
+      "Jira",
+      "Figma",
+    ],
   },
 ];
 

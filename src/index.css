@@ -8,8 +8,9 @@
   --ink: #0b0b0b;
   --muted: #5c5c5c;
   --line: #0b0b0b;
-  --panel: #f2f2f2;
+  --panel: #f3f3f3;
   --red: #e4002b;
+  --glow: rgba(228, 0, 43, 0.07);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -21,12 +22,19 @@
     --line: #f4f4f4;
     --panel: #1a1a1a;
     --red: #ff3355;
+    --glow: rgba(255, 51, 85, 0.09);
   }
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 72px;
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 96px;
+  }
 }
 
 body {
@@ -47,6 +55,22 @@ img {
   color: #fff;
 }
 
+/* Soft red glow that follows the mouse; desktop pointers only. */
+.spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: none;
+  background: radial-gradient(600px at var(--x, 50%) var(--y, 30%), var(--glow), transparent 80%);
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .spotlight {
+    display: block;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -57,22 +81,19 @@ img {
 }
 
 @layer components {
-  .band {
-    @apply px-4 sm:px-8 py-16 md:py-24;
-  }
-  .wrap {
-    @apply mx-auto max-w-page;
-  }
   .display {
     font-stretch: 112%;
     font-variation-settings: "wdth" 112;
     @apply font-extrabold leading-[1.05] tracking-tight;
   }
-  .section-head {
-    @apply border-t-[6px] border-line pt-4 mb-10 md:mb-14 grid gap-4 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)];
+  .section {
+    @apply mb-20 md:mb-28 lg:mb-36;
   }
   .section-title {
-    @apply display text-[32px] md:text-[48px];
+    @apply display mb-8 border-t-[5px] border-line pt-3 text-[28px] md:text-[36px];
+  }
+  .tag {
+    @apply inline-block border border-line px-2.5 py-1 text-[13px] font-semibold leading-tight;
   }
   .btn {
     @apply inline-flex min-h-[44px] items-center gap-2 px-5 font-semibold border-2 border-ink transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red;
@@ -85,6 +106,9 @@ img {
   }
   .link {
     @apply underline decoration-2 underline-offset-4 decoration-red hover:text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-red;
+  }
+  .icon-link {
+    @apply grid h-11 w-11 place-items-center text-muted transition-colors hover:text-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-red;
   }
   .field {
     @apply w-full min-h-[48px] bg-bg text-ink text-base border-2 border-ink px-3 py-2 placeholder:text-muted focus:outline-none focus:border-red;

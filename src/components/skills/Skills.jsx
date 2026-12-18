@@ -3,38 +3,25 @@ import { skills } from "../../data/profile";
 
 const Skills = () => {
   return (
-    <section id="skills" className="band">
-      <div className="wrap">
-        <div className="section-head">
-          <h2 className="section-title">Skills</h2>
-          <p className="self-end text-[17px] text-muted md:text-lg">
-            Day to day I work in Elixir and Phoenix on PostgreSQL, with Java and Spring Boot for banking services.
-          </p>
-        </div>
-
-        <dl>
-          {skills.map((s) => (
-            <div
-              key={s.group}
-              className="grid gap-3 border-t-2 border-line py-6 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"
-            >
-              <dt className="display text-2xl">{s.group}</dt>
-              <dd className="flex flex-wrap gap-2">
-                {s.items.map((item, i) => (
-                  <span
-                    key={item}
-                    className={`border-2 px-3 py-1.5 font-semibold ${
-                      i === 0 ? "border-red bg-red text-white" : "border-line"
-                    }`}
-                  >
-                    {item}
-                  </span>
-                ))}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+    <section id="skills" className="section">
+      <h2 className="section-title">Skills</h2>
+      <dl>
+        {skills.map((s) => (
+          <div
+            key={s.group}
+            className="grid gap-3 border-b border-line py-5 first:pt-0 sm:grid-cols-[128px_minmax(0,1fr)] sm:gap-6 lg:grid-cols-1 lg:gap-2 xl:grid-cols-[128px_minmax(0,1fr)] xl:gap-6"
+          >
+            <dt className="pt-1 font-bold">{s.group}</dt>
+            <dd className="flex flex-wrap gap-2">
+              {s.items.map((item, i) => (
+                <span key={item} className={i === 0 ? "tag border-red bg-red text-white" : "tag"}>
+                  {item}
+                </span>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 };
