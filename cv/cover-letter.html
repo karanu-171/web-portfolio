@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>John Karanu · Cover letter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="cv.css" />
+    <style>
+      body {
+        font-size: 10.4pt;
+        line-height: 1.6;
+      }
+      .letter {
+        margin-top: 26px;
+      }
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 9.6pt;
+        color: #4b4a44;
+      }
+      .re {
+        margin-top: 22px;
+        font-weight: 650;
+      }
+      .letter p + p {
+        margin-top: 11px;
+      }
+      .greeting {
+        margin-top: 18px;
+      }
+      .letter a {
+        color: #0b7a57;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      .sign {
+        margin-top: 22px;
+      }
+      .sign strong {
+        display: block;
+        margin-top: 2px;
+        font-size: 11pt;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="head">
+      <div>
+        <h1>John Karanu</h1>
+        <p class="role">Backend Software Engineer · Elixir, Phoenix, Java</p>
+      </div>
+      <ul class="contact">
+        <li>Nairobi, Kenya</li>
+        <li><a href="tel:+254702477708">+254 702 477 708</a></li>
+        <li><a href="mailto:karanujohn171@gmail.com">karanujohn171@gmail.com</a></li>
+        <li><a href="https://john-karanu.vercel.app">john-karanu.vercel.app</a></li>
+        <li><a href="https://www.linkedin.com/in/john-karanu-a06214204">linkedin.com/in/john-karanu-a06214204</a></li>
+      </ul>
+    </header>
+
+    <main class="letter">
+      <div class="meta">
+        <span>To the Hiring Manager</span>
+        <span>18 December 2026</span>
+      </div>
+
+      <p class="re">Re: Senior Backend Software Engineer – FinTech</p>
+
+      <p class="greeting">Dear Hiring Manager,</p>
+
+      <p>
+        I'm applying for the Senior Backend Software Engineer – FinTech role. For the past four years I've built backend
+        systems that move money and verify identity. That includes payment gateways and SACCO-to-bank middleware in
+        Java and Spring Boot, and more recently identity verification and billing platforms in Elixir and Phoenix.
+      </p>
+
+      <p>
+        At Value Chain Factory I designed the prepaid billing and accounting module for our eKYC platform. Each client
+        has wallets per service product, and charges are held in suspense when a request starts. They are then settled
+        to revenue on success or refunded on failure, so the ledger always matches what was delivered. I also built the
+        verification pipeline, which combines biometric matching and verifiable credentials into a single answer. In this
+        work I pay close attention to how sensitive data is handled: I encrypt personal data at rest and keep audit logs on
+        every admin change.
+      </p>
+
+      <p>
+        Before that, at E&amp;M Technology House, I built a payment gateway for core SACCO banking services that reduced
+        customer drop-off. I also built a middleware service that connects SACCOs to bank systems for deposits,
+        withdrawals and mini statements. My SMS and email notifications grew returning customers by almost 15%.
+        Alongside my full-time work, I build banking software for SACCOs and lenders, from account products to loan
+        schedules and repayments.
+      </p>
+
+      <p>
+        Fintech is where my two strengths meet: getting it right when money is recorded and moved, and taking care with
+        the personal data behind every transaction. I plan before I build, keep clear boundaries in code, and test the
+        full flow end to end.
+      </p>
+
+      <p>
+        My CV is attached, and you can see more of my work at
+        <a href="https://john-karanu.vercel.app">john-karanu.vercel.app</a>. I'd welcome the chance to discuss how I can
+        contribute to your team.
+      </p>
+
+      <div class="sign">
+        Kind regards,
+        <strong>John Karanu</strong>
+      </div>
+    </main>
+  </body>
+</html>

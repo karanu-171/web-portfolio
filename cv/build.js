@@ -1,20 +1,31 @@
-// Prints cv/cv.html to cv/John_Karanu_CV.pdf with headless Chrome.
+// Prints the CV and cover letter to PDF with headless Chrome.
 // Usage: node cv/build.js   (set CHROME_PATH if Chrome lives elsewhere)
-const { execFileSync } = require("child_process");
-const path = require("path");
+import { execFileSync } from "node:child_process";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
+const dir = path.dirname(fileURLToPath(import.meta.url));
 const chrome =
   process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const src = path.join(__dirname, "cv.html");
-const out = path.join(__dirname, "John_Karanu_CV.pdf");
 
-execFileSync(chrome, [
-  "--headless=new",
-  "--disable-gpu",
-  "--no-pdf-header-footer",
-  "--virtual-time-budget=5000",
-  `--print-to-pdf=${out}`,
-  `file://${src}`,
-], { stdio: "ignore" });
+const docs = [
+  ["cv.html", "John_Karanu_CV.pdf"],
+  ["cover-letter.html", "John_Karanu_Cover_Letter.pdf"],
+];
 
-console.log(`Wrote ${out}`);
+for (const [html, pdf] of docs) {
+  const out = path.join(dir, pdf);
+  execFileSync(
+    chrome,
+    [
+      "--headless=new",
+      "--disable-gpu",
+      "--no-pdf-header-footer",
+      "--virtual-time-budget=5000",
+      `--print-to-pdf=${out}`,
+      `file://${path.join(dir, html)}`,
+    ],
+    { stdio: "ignore" }
+  );
+  console.log(`Wrote ${out}`);
+}
