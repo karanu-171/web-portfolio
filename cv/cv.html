@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>John Karanu · CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="cv.css" />
+  </head>
+  <body>
+    <header class="head">
+      <div>
+        <h1>John Karanu</h1>
+        <p class="role">Backend Software Engineer · Elixir, Phoenix, Java</p>
+      </div>
+      <ul class="contact">
+        <li>Nairobi, Kenya</li>
+        <li><a href="tel:+254702477708">+254 702 477 708</a></li>
+        <li><a href="mailto:karanujohn171@gmail.com">karanujohn171@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/john-karanu-a06214204">linkedin.com/in/john-karanu-a06214204</a></li>
+        <li><a href="https://github.com/karanu-171">github.com/karanu-171</a></li>
+      </ul>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>
+        Backend software engineer with 4+ years building identity verification, biometrics, billing and banking
+        systems in Elixir, Phoenix and Java. I design services that run in production and handle sensitive personal
+        and financial data securely, with clear boundaries, tested end-to-end flows and security built in from the start.
+      </p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+
+      <article class="job">
+        <div class="job-head">
+          <h3>Software Engineer <span>· Value Chain Factory</span></h3>
+          <p class="date">Aug 2025 – Present</p>
+        </div>
+        <ul>
+          <li>
+            Building an eKYC (electronic Know Your Customer) identity verification platform in Elixir and Phoenix that
+            lets businesses verify customers through one API before onboarding them.
+          </li>
+          <li>
+            Integrated 1:1 biometric verification with an ABIS (Automated Biometric Identification System), with retry
+            handling and face liveness checks, and combined the results with verifiable credential checks into a single
+            identity response.
+          </li>
+          <li>
+            Integrated digital ID and verifiable credential flows, including QR code and deeplink presentation requests,
+            wallet SDK interaction and callbacks to relying parties.
+          </li>
+          <li>
+            Designed a prepaid billing and accounting module with wallets per relying party and service product,
+            holding charges in suspense and settling them to revenue on success or refunding them on failure.
+          </li>
+          <li>
+            Built an entry and exit management platform: identity records, entry and exit logs, length-of-stay
+            calculation, face and fingerprint capture, and per-record audit logs with role-based permissions.
+          </li>
+          <li>
+            Built a single matching API over multiple biometric vendor engines (enroll, identify 1:N, verify 1:1,
+            compare, delete), with queued enrollment and callbacks that return match results.
+          </li>
+          <li>
+            Built a biometric registration app with device enrollment, fingerprint sync and face liveness. Added
+            field-level encryption of personal data at rest, and upgraded production apps to Erlang/OTP 29,
+            Elixir 1.20 and LiveView 1.2.
+          </li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3>Software Engineer <span>· E&amp;M Technology House Ltd</span></h3>
+          <p class="date">Apr 2023 – Jul 2025</p>
+        </div>
+        <ul>
+          <li>
+            On the Credit Tracker team, designed and built service APIs that let users view and track their credit
+            score, a key factor in assessing an individual's creditworthiness.
+          </li>
+          <li>
+            Introduced SMS and email notifications for the existing customer base, increasing returning customers by
+            almost 15%. This trusted base is now used to cross-sell other products.
+          </li>
+          <li>Built a payment gateway for core SACCO banking services, reducing customer drop-off.</li>
+          <li>
+            Built a middleware microservice integrating SACCO and bank systems, making withdrawals, deposits and mini
+            statements more efficient.
+          </li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3>Software Engineer <span>· HI-NEX IT Solutions</span></h3>
+          <p class="date">Sep 2022 – Feb 2023</p>
+        </div>
+        <ul>
+          <li>Integrated third-party services and APIs to extend application functionality, lifting client satisfaction by 40%.</li>
+          <li>Worked with cross-functional teams to gather requirements and deliver software tailored to each customer.</li>
+          <li>Set up unit testing and a CI/CD pipeline to keep code quality high and make refactoring safer.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3>Software Developer <span>· The Jitu</span></h3>
+          <p class="date">Sep 2021 – Dec 2021</p>
+        </div>
+        <ul>
+          <li>Wrote best practices and a consistent input format for designers and content providers.</li>
+          <li>Tested and debugged site updates so functional flaws never reached public visitors.</li>
+          <li>Monitored compliance with accessibility standards.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="keep">
+      <h2>Engineering Highlights</h2>
+      <ul class="highlights">
+        <li>
+          <strong>Passwordless sign-in.</strong> QR code and deeplink login for a single sign-on service, verified
+          through the eKYC platform, on web and mobile.
+        </li>
+        <li>
+          <strong>Log archiving.</strong> Nightly background jobs move old request logs into exact replica tables,
+          keeping live tables small while existing queries keep working.
+        </li>
+        <li>
+          <strong>Large data imports.</strong> Streamed uploads of up to 500 MB into the database in batches, with
+          base64 and S3 document support.
+        </li>
+        <li>
+          <strong>Event-driven messaging.</strong> Set up a multi-node NATS JetStream cluster for messaging between
+          services.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Freelance</h2>
+      <article class="job">
+        <div class="job-head">
+          <h3>Software Engineer <span>· SACCOs and lenders</span></h3>
+          <p class="date">2025 – Present</p>
+        </div>
+        <ul>
+          <li>Build banking software for SACCOs: savings, share and current account products with role-based permissions.</li>
+          <li>Built a loan administration dashboard with loan schedules, repayments and amount-payable tracking.</li>
+          <li>Stack: Angular, React, Spring Boot, MySQL.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Languages</dt>
+        <dd>Elixir, Java, JavaScript, SQL</dd>
+        <dt>Frameworks</dt>
+        <dd>Phoenix, LiveView, Ecto, Oban, Spring Boot, React, Angular, Tailwind</dd>
+        <dt>Data &amp; messaging</dt>
+        <dd>PostgreSQL, TimescaleDB, MySQL, MSSQL, MongoDB, Redis, NATS JetStream</dd>
+        <dt>Infrastructure &amp; tools</dt>
+        <dd>Docker, AWS, Nginx, Keycloak, Git, Maven, Gradle, Jira, Figma</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <article class="job">
+        <div class="job-head">
+          <h3>BSc Computer Science <span>· Dedan Kimathi University of Technology, Nyeri</span></h3>
+          <p class="date">May 2019 – Dec 2022</p>
+        </div>
+        <ul>
+          <li>
+            Coursework: data structures, design and analysis of algorithms, computer architecture, artificial
+            intelligence, database systems, operating systems, software engineering.
+          </li>
+          <li>
+            <strong>Final-year project: core banking system.</strong> Transactions, customer accounts, loans and
+            deposits, integrated with Equity Bank and Co-operative Bank.
+          </li>
+        </ul>
+      </article>
+    </section>
+  </body>
+</html>
