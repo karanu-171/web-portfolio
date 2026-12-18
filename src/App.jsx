@@ -1,5 +1,4 @@
 import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import Nav from "./components/nav/Nav";
 import Hero from "./components/hero/Hero";
 import CaseStudies from "./components/work/CaseStudies";
