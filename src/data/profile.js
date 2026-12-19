@@ -10,7 +10,7 @@ export const profile = {
     tail: "and move their money.",
   },
   intro:
-    "Backend engineer working in Elixir, Phoenix and Java. For the last four years I've built identity verification, biometrics, access management, billing and banking systems that run in production.",
+    "Backend engineer working in Elixir, Phoenix and Java. For more than five years I've built identity verification, biometrics, access management, billing and banking systems that run in production.",
   email: "karanujohn171@gmail.com",
   phone: "+254 702 477 708",
   phoneHref: "tel:+254702477708",
@@ -29,7 +29,7 @@ export const proof = [
 export const domains = [
   {
     title: "Digital identity & biometrics",
-    body: "eKYC, liveness, 1:1 and 1:N biometric matching, verifiable credentials and passwordless sign-in.",
+    body: "eKYC, face, fingerprint and palm biometrics, digital identity credentials and passwordless sign-in.",
   },
   {
     title: "Access & records management",
@@ -47,26 +47,25 @@ export const caseStudies = [
     id: "ekyc",
     kicker: "Identity verification · 2025–now",
     title: "eKYC identity verification platform",
-    summary:
-      "Businesses call one API to confirm a customer is who they say they are before onboarding them.",
+    summary: "A platform that lets businesses confirm a customer's identity before onboarding them.",
     did: [
-      "Built the verification pipeline in Elixir and Phoenix, from request intake to the final callback.",
-      "Integrated 1:1 biometric verification against a biometric matching engine with retry handling, plus face liveness checks.",
-      "Added verifiable credential flows: QR and deeplink presentation requests, wallet SDK interaction and callbacks.",
-      "Merged biometric and credential results into a single identity answer, with admin and self-service portals to track it.",
+      "Verifies identity with biometrics: face, fingerprints and palm.",
+      "Checks digital identity credentials alongside biometrics to give one reliable result.",
+      "Liveness detection that stops attempts to pass a photo, video or mask off as a real person.",
+      "Customers can verify by scanning a QR code or tapping a link in their mobile ID wallet.",
+      "Automatic retries so a temporary failure doesn't block a genuine customer.",
     ],
-    stack: ["Elixir", "Phoenix LiveView", "PostgreSQL", "Oban", "ABIS", "Verifiable credentials"],
+    stack: ["Elixir", "Phoenix LiveView", "PostgreSQL", "Oban", "Biometrics"],
   },
   {
     id: "billing",
     kicker: "Billing & accounting · 2025–now",
-    title: "Prepaid billing ledger for verification services",
-    summary:
-      "Every verification costs money, and a failed one shouldn't. I designed the accounting module that makes that true.",
+    title: "Usage-based billing and accounting",
+    summary: "Charging for each verification accurately and fairly.",
     did: [
-      "Prepaid wallets per relying party and per service product, with overdraft accounts where agreed.",
-      "Charges are held in suspense when a request starts, then settled to revenue on success or refunded on failure.",
-      "Revenue aggregates and credit management views, filterable by relying party and service.",
+      "Prepaid accounts so clients pay for what they use.",
+      "Clients are only charged for successful requests.",
+      "Revenue and credit reports for finance teams.",
     ],
     stack: ["Elixir", "Ecto", "PostgreSQL", "Double-entry accounting"],
   },
@@ -74,35 +73,34 @@ export const caseStudies = [
     id: "access",
     kicker: "Access management · 2025–now",
     title: "Entry and exit management platform",
-    summary:
-      "Records each entry and exit, ties it to a verified identity and keeps an auditable history.",
+    summary: "Keeps a reliable record of entries and exits, tied to a verified identity.",
     did: [
-      "Built identity records, entry and exit logs, and length-of-stay calculation.",
-      "Captured face and fingerprints and attached them to each entry and exit.",
-      "Built configuration screens with per-record audit logs and role-based permissions.",
-      "Encrypted personal data at rest and kept the platform current on the latest Erlang, Elixir and LiveView.",
+      "Identity records with full entry and exit history.",
+      "Face and fingerprint capture.",
+      "Audit trails and role-based access for administrators.",
+      "Personal data protected with encryption.",
     ],
     stack: ["Elixir", "Phoenix LiveView", "PostgreSQL", "Keycloak", "NATS", "Cloak Ecto"],
   },
   {
-    id: "matching",
-    kicker: "Biometrics · 2026–now",
-    title: "One matching API across biometric vendors",
+    id: "sacco",
+    title: "Multi-tenant SACCO banking platform",
     summary:
-      "Services need to enroll, identify and verify people without caring which biometric engine sits underneath.",
+      "A multi-tenant banking platform a bank uses to host more than 50 SACCOs, each running independently on the same system.",
     did: [
-      "Exposed enroll, identify (1:N), verify (1:1), compare and delete behind a single API.",
-      "Asynchronous queued enrollment with callbacks that carry match hits and modality.",
-      "Integrating a new vendor engine for face and fingerprint templates without changing callers.",
+      "Each SACCO manages its own members, accounts, loans and reports, separate from the others.",
+      "Built the web app SACCO staff use every day: membership, savings and share accounts, loans and statements.",
+      "Role-based permissions and separate admin views.",
+      "Member statements and financial reports.",
     ],
-    stack: ["Elixir", "Phoenix", "Oban", "REST", "Face & fingerprint templates"],
+    stack: ["Angular", "Spring Boot", "MySQL", "Microservices"],
   },
 ];
 
 export const moreWork = [
   {
     title: "Biometric registration app",
-    body: "Device enrollment, fingerprint sync and face liveness for registering people, with device roles and confirmation by phone.",
+    body: "Registers people with face and fingerprint capture on dedicated devices.",
     tags: ["Elixir", "Biometrics", "Devices"],
   },
   {
@@ -140,13 +138,13 @@ export const engineering = [
   },
   {
     title: "Passwordless sign-in",
-    body: "QR code and deeplink login for a single sign-on service, verified through the eKYC platform, on web and mobile.",
+    body: "QR code and deeplink login for a single sign-on service, on web and mobile.",
   },
 ];
 
 export const freelance = {
   title: "Freelance",
-  body: "Alongside full-time work I build software for SACCOs and lenders: member account products, permission-based access, loan schedules and repayments, and the admin dashboards their staff use every day.",
+  body: "Alongside full-time work I build banking software for SACCOs and lenders, including a multi-tenant platform serving 50+ SACCOs.",
   points: ["Savings, share and current account products", "Loan schedules & repayments", "Role-based permissions", "Admin dashboards"],
   stack: ["Angular", "React", "Spring Boot", "MySQL"],
 };

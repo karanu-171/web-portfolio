@@ -29,7 +29,7 @@
     <section>
       <h2>Summary</h2>
       <p>
-        Backend software engineer with 4+ years building identity verification, biometrics, billing and banking
+        Backend software engineer with 5+ years building identity verification, biometrics, billing and banking
         systems in Elixir, Phoenix and Java. I design services that run in production and handle sensitive personal
         and financial data securely, with clear boundaries, tested end-to-end flows and security built in from the start.
       </p>
@@ -45,34 +45,25 @@
         </div>
         <ul>
           <li>
-            Building an eKYC (electronic Know Your Customer) identity verification platform in Elixir and Phoenix that
-            lets businesses verify customers through one API before onboarding them.
+            Building an eKYC identity verification platform in Elixir and Phoenix that lets businesses verify customers
+            before onboarding them, using face, fingerprint and palm biometrics with liveness detection.
           </li>
           <li>
-            Integrated 1:1 biometric verification with an ABIS (Automated Biometric Identification System), with retry
-            handling and face liveness checks, and combined the results with verifiable credential checks into a single
-            identity response.
+            Combined biometric checks with digital identity credentials, verified by QR code or mobile ID wallet, to give
+            one reliable verification result.
           </li>
           <li>
-            Integrated digital ID and verifiable credential flows, including QR code and deeplink presentation requests,
-            wallet SDK interaction and callbacks to relying parties.
+            Designed usage-based billing and accounting with prepaid accounts, charging clients only for successful
+            requests.
           </li>
           <li>
-            Designed a prepaid billing and accounting module with wallets per relying party and service product,
-            holding charges in suspense and settling them to revenue on success or refunding them on failure.
+            Built an entry and exit management platform with identity records, face and fingerprint capture, audit trails
+            and role-based access.
           </li>
+          <li>Built a biometric registration app that captures face and fingerprints on dedicated devices.</li>
           <li>
-            Built an entry and exit management platform: identity records, entry and exit logs, length-of-stay
-            calculation, face and fingerprint capture, and per-record audit logs with role-based permissions.
-          </li>
-          <li>
-            Built a single matching API over multiple biometric vendor engines (enroll, identify 1:N, verify 1:1,
-            compare, delete), with queued enrollment and callbacks that return match results.
-          </li>
-          <li>
-            Built a biometric registration app with device enrollment, fingerprint sync and face liveness. Added
-            field-level encryption of personal data at rest, and upgraded production apps to Erlang/OTP 29,
-            Elixir 1.20 and LiveView 1.2.
+            Protected personal data with field-level encryption at rest and kept production platforms on current Erlang,
+            Elixir and LiveView versions.
           </li>
         </ul>
       </article>
@@ -105,7 +96,7 @@
           <p class="date">Sep 2022 – Feb 2023</p>
         </div>
         <ul>
-          <li>Integrated third-party services and APIs to extend application functionality, lifting client satisfaction by 40%.</li>
+          <li>Integrated third-party services and APIs to extend application functionality, lifting client satisfaction by 70%.</li>
           <li>Worked with cross-functional teams to gather requirements and deliver software tailored to each customer.</li>
           <li>Set up unit testing and a CI/CD pipeline to keep code quality high and make refactoring safer.</li>
         </ul>
@@ -128,8 +119,7 @@
       <h2>Engineering Highlights</h2>
       <ul class="highlights">
         <li>
-          <strong>Passwordless sign-in.</strong> QR code and deeplink login for a single sign-on service, verified
-          through the eKYC platform, on web and mobile.
+          <strong>Passwordless sign-in.</strong> QR code and deeplink login for a single sign-on service, on web and mobile.
         </li>
         <li>
           <strong>Log archiving.</strong> Nightly background jobs move old request logs into exact replica tables,
@@ -154,7 +144,10 @@
           <p class="date">2025 – Present</p>
         </div>
         <ul>
-          <li>Build banking software for SACCOs: savings, share and current account products with role-based permissions.</li>
+          <li>
+            Built the web app for a multi-tenant banking platform a bank uses to host 50+ SACCOs, each running
+            independently: membership, savings and share accounts, loans, statements and reports.
+          </li>
           <li>Built a loan administration dashboard with loan schedules, repayments and amount-payable tracking.</li>
           <li>Stack: Angular, React, Spring Boot, MySQL.</li>
         </ul>

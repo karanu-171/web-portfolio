@@ -6,7 +6,8 @@ const CaseStudy = ({ study, index }) => (
     <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12 lg:p-10">
       <div>
         <p className="eyebrow">
-          <span className="text-accent">0{index + 1}</span> · {study.kicker}
+          <span className="text-accent">0{index + 1}</span>
+          {study.kicker && ` · ${study.kicker}`}
         </p>
         <h3 className="mt-3 text-[clamp(24px,2.8vw,34px)] font-semibold leading-[1.1] tracking-[-0.02em]">{study.title}</h3>
         <p className="mt-4 text-[16px] text-muted">{study.summary}</p>
